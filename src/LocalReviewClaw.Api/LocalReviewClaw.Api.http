@@ -1,0 +1,6 @@
+@LocalReviewClaw.Api_HostAddress = http://localhost:5158
+
+GET {{LocalReviewClaw.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

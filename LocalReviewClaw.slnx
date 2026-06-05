@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalReviewClaw.Api/LocalReviewClaw.Api.csproj" />
+    <Project Path="src/LocalReviewClaw.Application/LocalReviewClaw.Application.csproj" />
+    <Project Path="src/LocalReviewClaw.Domain/LocalReviewClaw.Domain.csproj" />
+    <Project Path="src/LocalReviewClaw.Infrastructure/LocalReviewClaw.Infrastructure.csproj" />
+  </Folder>
+</Solution>

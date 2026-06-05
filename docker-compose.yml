@@ -1,0 +1,33 @@
+services:
+  localreview-api:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - ollama
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      POSTGRES_CONNECTION: Host=postgres;Port=5432;Database=reviewsdb;Username=postgres;Password=postgres
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:7b
+      X_BEARER_TOKEN: ${X_BEARER_TOKEN}
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: reviewsdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
